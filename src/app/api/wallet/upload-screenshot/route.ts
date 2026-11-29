@@ -1,5 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
-import { createAdminClient } from "@/lib/supabase/admin";
+import { createAdminClient } from "@/lib/supabase/server";
 import { NextResponse } from "next/server";
 
 export async function POST(request: Request) {
@@ -40,7 +40,7 @@ export async function POST(request: Request) {
   const buffer = new Uint8Array(arrayBuffer);
 
   // Use admin client to bypass RLS for upload (storage policies handle access)
-  const adminClient = createAdminClient();
+  const adminClient = await createAdminClient();
   const { data, error } = await adminClient.storage
     .from("payment-screenshots")
     .upload(fileName, buffer, {
