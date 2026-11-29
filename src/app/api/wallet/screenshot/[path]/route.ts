@@ -1,5 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
-import { createAdminClient } from "@/lib/supabase/admin";
+import { createAdminClient } from "@/lib/supabase/server";
 import { NextResponse } from "next/server";
 
 export async function GET(
@@ -30,7 +30,7 @@ export async function GET(
   }
 
   // Generate a signed URL valid for 10 minutes
-  const adminClient = createAdminClient();
+  const adminClient = await createAdminClient();
   const { data, error } = await adminClient.storage
     .from("payment-screenshots")
     .createSignedUrl(filePath, 600); // 10 minutes
